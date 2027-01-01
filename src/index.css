@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0E0D0C;
+  --color-surface: #161412;
+  --color-surface-elevated: #1E1B18;
+  --color-hairline: rgba(244, 240, 234, 0.08);
+  --color-hairline-strong: rgba(244, 240, 234, 0.16);
+  --color-ink: #F4F0EA;
+  --color-ink-muted: #A89F93;
+  --color-ink-dim: #736B61;
+  --color-accent: #C87A3A;
+  --color-accent-hover: #D98B4C;
+}
+
+@layer base {
+  html {
+    background-color: #0E0D0C;
+    color: #F4F0EA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #0E0D0C;
+    color: #F4F0EA;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom precision studio range sliders */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(244, 240, 234, 0.14);
+  outline: none;
+  border-radius: 1px;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #F4F0EA;
+  border: 2px solid #0E0D0C;
+  box-shadow: 0 0 0 1px rgba(200, 122, 58, 0.7);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: #C87A3A;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #F4F0EA;
+  border: 2px solid #0E0D0C;
+  box-shadow: 0 0 0 1px rgba(200, 122, 58, 0.7);
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(200, 122, 58, 0.45);
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E0D0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 240, 234, 0.14);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 240, 234, 0.28);
+}
+
+/* Subtle ruler background grid for the Figma-style canvas */
+.canvas-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 240, 234, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 240, 234, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+  35% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-6px, -42px, 0) scale(1.12);
+  }
+}
+
+.steam-drift {
+  animation: steamRise 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .steam-drift {
+    animation: none;
+    opacity: 0;
+  }
+}

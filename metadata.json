@@ -1,0 +1,6 @@
+{
+  "name": "Kova Motion Studio",
+  "description": "Interactive coffee web scroll animation and frame-by-frame motion studio with custom easing, click triggers, and video export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
